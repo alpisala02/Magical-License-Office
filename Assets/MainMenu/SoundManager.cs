@@ -1,22 +1,13 @@
 using UnityEngine;
 
-public class SoundManager : MonoBehaviour
+public class SoundManager : Singleton<SoundManager>
 {
-    public static SoundManager Instance;
 
     [SerializeField] private AudioClip[] _audioClips;
     public AudioSource MusicSource, SfxSource;
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(transform.parent);
-        }
-        else
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
+        DontDestroyOnLoad(gameObject);
     }
     private void Start()
     {
@@ -30,11 +21,14 @@ public class SoundManager : MonoBehaviour
     }
     public void PlaySfx(AudioClipName clip)
     {
+        if (clip == AudioClipName.Nothing) return;
         SfxSource.PlayOneShot(_audioClips[(int)clip]);
     }
 
 }
 public enum AudioClipName
 {
-
+    Nothing=99,
+    Footsteps=0,
+    Paper
 }

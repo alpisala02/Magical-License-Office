@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Experimental.GraphView.Port;
 
-public class UIManager : MonoBehaviour
+public class UIManager : Singleton<UIManager>
 {
-    public static UIManager Instance;
-
     [Header("Scroll")]
     public GameObject ScrollScreen;
+    public GameObject ScrollObj;
     public TextMeshProUGUI ScrollText;
     public Image CharacterImage;
 
@@ -19,29 +20,59 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI NewsConsequenceText;
 
     [Header("Speech Bubble")]
+    public GameObject BubbleImage;
     public TextMeshProUGUI BubbleText;
     public float TextSpeed;
 
+    public float CharacterDuration;
+
 
     public Image BlackScreenImage;
-    void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(transform.parent);
-        }
-        Instance = this;
-    }
-
     public void SetGameScreen(CharacterData data)
     {
-        CharacterImage.sprite = data.Sprite;
-        ScrollText.text = data.PaperText;
+        BubbleText.text = "";
+        BubbleImage.SetActive(false);
+        ScrollObj.SetActive(false);
+        CharacterImage.gameObject.SetActive(true);
+        StartCoroutine(GetPlayer(data));
+    }
+    IEnumerator GetPlayer(CharacterData data)
+    {
+        float _time = 0;
+        if (CharacterImage.color.a == 1)
+        {
+            SoundManager.Instance.PlaySfx(AudioClipName.Footsteps);
+            while (_time <= CharacterDuration)
+            {
+                _time = _time + Time.deltaTime;
+                CharacterImage.color = new Color(255, 255, 255, Mathf.Lerp(1, 0, _time / CharacterDuration));
+                yield return null;
+            }
+            CharacterImage.sprite = data.Sprite;
+            ScrollText.text = data.PaperText;
+            _time = 0;
+        }
+        SoundManager.Instance.PlaySfx(AudioClipName.Footsteps);
+        while (_time <= CharacterDuration)
+        {
+            _time = _time + Time.deltaTime;
+            CharacterImage.color = new Color(255, 255, 255, Mathf.Lerp(0, 1, _time / CharacterDuration));
+            yield return null;
+        }
+        BubbleImage.SetActive(true);
+        ScrollObj.SetActive(true);
         SetSpeechBubble(data.OpeningDialogue);
     }
 
     public void SetNewsScreen(bool on, int day = 0, string consequences = "")
     {
+        if (on)
+        {
+            SoundManager.Instance.PlaySfx(AudioClipName.Paper);
+            CharacterImage.gameObject.SetActive(false);
+            BubbleImage.SetActive(false);
+            ScrollObj.SetActive(false);
+        }
         NewsScreen.SetActive(on);
         NewsDayText.text = day.ToString();
         NewsConsequenceText.text = consequences;
@@ -52,7 +83,7 @@ public class UIManager : MonoBehaviour
     }
     public void SetSpeechBubble(string sentence)
     {
-        StopAllCoroutines();
+        StopCoroutine(nameof(TypeSpeech));
         StartCoroutine(TypeSpeech(sentence));
     }
     IEnumerator TypeSpeech(string sentence)
@@ -67,13 +98,16 @@ public class UIManager : MonoBehaviour
 
 
     //SCROLL
-
     public void OpenScroll()
     {
+        //SoundManager.Instance.PlaySfx(AudioClipName.Paper);
         ScrollScreen.SetActive(true);
     }
     public void CloseScroll()
     {
+        //if(ScrollScreen.activeInHierarchy)
+        //    SoundManager.Instance.PlaySfx(AudioClipName.Paper);
+
         ScrollScreen.SetActive(false);
     }
 }

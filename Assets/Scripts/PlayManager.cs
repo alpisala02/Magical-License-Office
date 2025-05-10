@@ -7,21 +7,20 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.Text;
 using static UnityEngine.Rendering.DebugUI;
 
-public class PlayManager : MonoBehaviour
+public class PlayManager : Singleton<PlayManager>
 {
-    public static PlayManager Instance;
     public PlayState CurrentPlayState;
 
     public int DayCount = 0;
     public List<Character> CharacterList;
     public Character CurrentCharacter;
+
+    public PropAnimation ApproveAnimator;
+    public PropAnimation CancelAnimator;
     void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(transform.parent);
-        }
-        Instance = this;
+        ApproveAnimator.OnAnimationIsOver.AddListener(() => GetNextCharacter());
+        CancelAnimator.OnAnimationIsOver.AddListener(() => GetNextCharacter());
     }
     private void Start()
     {
@@ -33,7 +32,8 @@ public class PlayManager : MonoBehaviour
     }
     public void DecisionMade(bool decision)
     {
-        if ((decision && CurrentCharacter.Data.Consequence == ConsequenceType.GOOD) || (!decision && CurrentCharacter.Data.Consequence != ConsequenceType.GOOD))
+        if ((decision && CurrentCharacter.Data.Consequence == ConsequenceType.GOOD) ||
+            (!decision && CurrentCharacter.Data.Consequence != ConsequenceType.GOOD))
             GameManager.Instance.RightDecisions++;
 
         if (decision && CurrentCharacter.Data.Consequence != ConsequenceType.GOOD)
@@ -41,55 +41,62 @@ public class PlayManager : MonoBehaviour
             ConsequenceManager.Instance.AddConsequence(CurrentCharacter.Data.Consequence, CurrentCharacter.Data.ConsequenceText);
         }
 
-        UIManager.Instance.CloseScroll();
-        GetNextCharacter();
+        if(decision)
+            ApproveAnimator.TriggerAnimator();
+        else
+            CancelAnimator.TriggerAnimator();
     }
     private void GetNextCharacter()
     {
+        UIManager.Instance.CloseScroll();
+        foreach (var item in CharacterList)
+        {
+            Debug.Log(item.Data.Name);
+        }
         if (CharacterList.Any())
         {
             CurrentCharacter = CharacterList.First();
             CharacterList.Remove(CurrentCharacter);
             UIManager.Instance.SetGameScreen(CurrentCharacter.Data);
-
-        }else
+        }
+        else
             GoToNextState();
     }
     private float _time = 0;
     private float _duration = 0.8f;
     public IEnumerator GoToNextGameStateRoutine()
     {
-        while (_time <= _duration)
-        {
-            _time = _time + Time.deltaTime;
-            UIManager.Instance.SetBlackScreen(Mathf.Lerp(0, 255, _time / _duration));
-            yield return null;
-        }
         if (CurrentPlayState == PlayState.News)
         {
             UIManager.Instance.SetNewsScreen(false);
             CharacterList = GameManager.Instance.GetTodaysCharacters();
             if (!CharacterList.Any()) yield return null;
-            CurrentCharacter = CharacterList.First();
-            CharacterList.Remove(CurrentCharacter);
-            UIManager.Instance.SetGameScreen(CurrentCharacter.Data);
+            GetNextCharacter();
             CurrentPlayState = PlayState.Game;
         }
         else if (CurrentPlayState == PlayState.Game)
         {
+            while (_time <= _duration)
+            {
+                _time = _time + Time.deltaTime;
+                UIManager.Instance.SetBlackScreen(Mathf.Lerp(0, 1, _time / _duration));
+                yield return null;
+            }
+
             DayCount++;
             ConsequenceManager.Instance.GetConsequenceVisuals();
             UIManager.Instance.SetNewsScreen(true, DayCount, ConsequenceManager.Instance.GetConsequenceTexts());
             CurrentPlayState = PlayState.News;
+
+            _time = 0;
+            while (_time <= _duration)
+            {
+                _time = _time + Time.deltaTime;
+                UIManager.Instance.SetBlackScreen(Mathf.Lerp(1, 0, _time / _duration));
+                yield return null;
+            }
         }
         
-        _time = 0;
-        while (_time <= _duration)
-        {
-            _time = _time + Time.deltaTime;
-            UIManager.Instance.SetBlackScreen(Mathf.Lerp(255, 0, _time / _duration));
-            yield return null;
-        }
     }
 }
 public enum PlayState

@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 905c1d05dc504944580c7bc638c6e289
+guid: 955a16fb273cd15468760542fe86058e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3526706765585802682
-    second: "KAPALI G\xD6Z KED\u0130_0"
-  - first:
-      213: 5851477476516373191
-    second: "KAPALI G\xD6Z KED\u0130_1"
+      213: 1962932369724085478
+    second: kraleli npc_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -103,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "KAPALI G\xD6Z KED\u0130_0"
+      name: kraleli npc_0
       rect:
         serializedVersion: 2
-        x: 1422
-        y: 148
-        width: 110
-        height: 70
+        x: 635
+        y: 133
+        width: 555
+        height: 824
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -118,30 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 64a9a4ac1ee9e0fc0800000000000000
-      internalID: -3526706765585802682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "KAPALI G\xD6Z KED\u0130_1"
-      rect:
-        serializedVersion: 2
-        x: 1551
-        y: 171
-        width: 95
-        height: 58
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7c225fe23cf943150800000000000000
-      internalID: 5851477476516373191
+      spriteID: 6e41587179cbd3b10800000000000000
+      internalID: 1962932369724085478
       vertices: []
       indices: 
       edges: []
@@ -150,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "KAPALI G\xD6Z KED\u0130_0": -3526706765585802682
-      "KAPALI G\xD6Z KED\u0130_1": 5851477476516373191
+      kraleli npc_0: 1962932369724085478
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

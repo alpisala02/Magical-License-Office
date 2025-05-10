@@ -5,19 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-public class ConsequenceManager : MonoBehaviour
+public class ConsequenceManager : Singleton<ConsequenceManager>
 {
-    public static ConsequenceManager Instance;
     public List<ConsequenceType> Consequences = new List<ConsequenceType>();
     public List<string> ConsequenceTexts = new List<string>();
-    void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(transform.parent);
-        }
-        Instance = this;
-    }
+
     public void AddConsequence(ConsequenceType consequence,string consequenceText)
     {
         Consequences.Add(consequence);
@@ -25,6 +17,28 @@ public class ConsequenceManager : MonoBehaviour
     }
     public void GetConsequenceVisuals()
     {
+        foreach (var consequence in Consequences)
+        {
+            switch (consequence)
+            {
+                    case ConsequenceType.GOOD:
+                        break;
+                    case ConsequenceType.NOTHING:
+                        break;
+                    case ConsequenceType.WANTER_POSTER_1:
+                        break;
+                    case ConsequenceType.WANTER_POSTER_2:
+                        break;
+                    case ConsequenceType.WANTER_POSTER_3:
+                        break;
+                    case ConsequenceType.WANTER_POSTER_4:
+                        break;
+                    case ConsequenceType.WANTER_POSTER_5:
+                        break;
+                    default:
+                        break;
+            }
+        }
     }
     public string GetConsequenceTexts()
     {

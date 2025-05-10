@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: a87f66bdd46a6c4479b702b25620575a
+guid: 2f549723908e07248be2337a77e68a8e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1045459747532903091
-    second: denemeNPC2_0
+      213: 780546350183545863
+    second: "wanted soytar\u0131_0"
+  - first:
+      213: -7799631191853826063
+    second: "wanted soytar\u0131_1"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +49,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -74,7 +77,7 @@ TextureImporter:
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: 4
+    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
@@ -100,13 +103,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: denemeNPC2_0
+      name: "wanted soytar\u0131_0"
       rect:
         serializedVersion: 2
-        x: 648
-        y: 153
-        width: 568
-        height: 850
+        x: 0
+        y: 0
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +118,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d4de45116e7cd71f0800000000000000
-      internalID: -1045459747532903091
+      spriteID: 70cfa6d15ce05da00800000000000000
+      internalID: 780546350183545863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "wanted soytar\u0131_1"
+      rect:
+        serializedVersion: 2
+        x: 1914
+        y: 542
+        width: 6
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fffe7651c422c390800000000000000
+      internalID: -7799631191853826063
       vertices: []
       indices: 
       edges: []
@@ -125,7 +150,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +160,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      denemeNPC2_0: -1045459747532903091
+      "wanted soytar\u0131_0": 780546350183545863
+      "wanted soytar\u0131_1": -7799631191853826063
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
