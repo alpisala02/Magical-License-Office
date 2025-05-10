@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Will
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  Name: 
+  OpeningDialogue: "Selam can\u0131m,\nben will."
+  Consequence: 0
+  ConsequenceText: aaa
+  Sprite: {fileID: -1045459747532903091, guid: a87f66bdd46a6c4479b702b25620575a, type: 3}
+  PaperText: "ehe \u015Fey b\xFCy\xFC versen olur mu?"

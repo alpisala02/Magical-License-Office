@@ -15,7 +15,6 @@ public class MainMenuManager : MonoBehaviour
     public void Play()
     {
         SceneManager.LoadScene("SampleScene");
-        GameManager.Instance.ChangeGameState();
     }
     public void QuitGame()
     {
