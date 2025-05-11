@@ -9,7 +9,7 @@ public class SoundManager : Singleton<SoundManager>
     {
         DontDestroyOnLoad(gameObject);
         MusicSource.volume = 0.1f;
-        SfxSource.volume = 0.9f;
+        SfxSource.volume = 0.3f;
     }
     public void PlayMusic(AudioClipName clip)
     {
@@ -29,7 +29,9 @@ public enum AudioClipName
     Paper,
     Fire_In,
     Fire_Out,
-    Shillings,
+    BgMusic,
     Cat,
+    Scroll,
+    Morning,
     Nothing = 99,
 }

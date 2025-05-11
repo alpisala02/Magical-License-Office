@@ -12,9 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: Hand
   m_EditorClassIdentifier: 
-  Name: 
-  OpeningDialogue: "Selamlar, tanr\u0131 sizi kutsas\u0131n."
+  Name: Judas
+  OpeningDialogue: "Merhaba Sayg\u0131de\u011Fer B\xFCy\xFC Bakan\u0131..."
   Consequence: 6
-  ConsequenceText: 
+  ConsequenceText: "Morvannia g\xFCne k\xF6t\xFC bir haberle ba\u015Flad\u0131. D\xFCn
+    gece y\xFCce kral\u0131m\u0131za haince bir suikast giri\u015Fimi olmu\u015Ftur.
+    G\xFC\xE7l\xFC kral\u0131m\u0131z bu durumdan da kolayca sa\u011F \xE7\u0131km\u0131\u015Ft\u0131r. 
+    Bu hainli\u011Fi yapan ki\u015Finin eski kral eli Judas oldu\u011Fu saptanm\u0131\u015Ft\u0131r.
+    Bu hani er yada ge\xE7 adelete boyun e\u011Fecektir! Y\xFCce kral\u0131m\u0131z
+    \xE7ok ya\u015Fa!"
   Sprite: {fileID: 21300000, guid: 955a16fb273cd15468760542fe86058e, type: 3}
-  PaperText: 
+  PaperText: "Ben Lord Judas kral\u0131n sa\u011Fd\u0131k dostu.\nY\xFCce \xFClkemiz
+    Morvannia iyili\u011Fi ve refah\u0131 i\xE7in \nbizzat kral\u0131m\u0131zdan
+    bir rica ile kar\u015F\u0131n\u0131zday\u0131m. \n\xDClkemizde bulunan casuslar\u0131
+    yakalamak i\xE7in sizden \nbana k\u0131l\u0131k de\u011Fi\u015Ftirme b\xFCy\xFCs\xFC
+    vermenizi istiyorlar. \nKan\u0131t olarak size \xFClkemizin y\xFCce armas\u0131n\u0131
+    sunmaktan \ngurur duyar\u0131m."
+  RequestedSpellText: "K\u0131l\u0131k de\u011Fi\u015Ftirme\_b\xFCy\xFCs\xFC."

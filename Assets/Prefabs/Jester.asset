@@ -12,9 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: Jester
   m_EditorClassIdentifier: 
-  Name: 
-  OpeningDialogue: "Soytar\u0131y\u0131m ben heheheheh"
-  Consequence: 0
-  ConsequenceText: 
+  Name: "\xDCzg\xFCn Soytar\u0131 Heinrich"
+  OpeningDialogue: "Bi' numara g\xF6rmek istemez miydiniz say\u0131n bakan hehehe!"
+  Consequence: 2
+  ConsequenceText: "SKANDAL OLAYLAR, DUYANLAR KULAKLARINA \u0130NANAMADI!\nMorvannia'n\u0131n
+    de\u011Ferli kuma\u015Flar\u0131 ve k\u0131yafetleri sokaklara adeta\npa\xE7avra
+    gibi f\u0131rlat\u0131ld\u0131. Bu  soytar\u0131l\u0131\u011F\u0131 yapan ki\u015Finin
+    \ns\xFCrekli kahkahalar att\u0131\u011F\u0131\_s\xF6yleniyor!"
   Sprite: {fileID: 21300000, guid: dc2a1ec88e7c01049afdd2ab90a3adaa, type: 3}
-  PaperText: 
+  PaperText: "Sizin i\xE7in her t\xFCrl\xFC numaram vard\u0131r, peki sizin benim
+    i\xE7in nas\u0131l numaralar\u0131n\u0131z var?\nBiliyorsunuz ki \xE7ok \xFCnl\xFC
+    bir soytar\u0131 olan ben, \xE7ok de\u011Ferli kral\u0131m\u0131z\u0131n huzuruna
+    \xE7\u0131kaca\u011F\u0131m.\nAncak \u015Fu s\u0131ralar \xE7ok k\u0131ymetli
+    kral\u0131m\u0131z\u0131 etkileyemiyorum, nedeni bilinmez...\nBana yard\u0131mc\u0131
+    olur musunuz, kral\u0131 etkilemem gerekiyor."
+  RequestedSpellText: "\u0130ll\xFCzyon\_B\xFCy\xFCs\xFC"

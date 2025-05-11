@@ -4,7 +4,6 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Experimental.GraphView.Port;
 
 public class UIManager : Singleton<UIManager>
 {
@@ -20,6 +19,7 @@ public class UIManager : Singleton<UIManager>
     public Sprite ConfirmHandInitialSprite;
     public Image CancelHandImage;
     public Sprite CancelHandInitialSprite;
+    public GameObject KingdomLogo;
 
     [Header("Characters")]
     public Image CharacterImage;
@@ -39,6 +39,11 @@ public class UIManager : Singleton<UIManager>
     public Image BlackScreenImage;
     public void SetGameScreen(CharacterData data)
     {
+        if (data.Name == "Judas") 
+            KingdomLogo.SetActive(true);
+        else
+            KingdomLogo.SetActive(false);
+
         BubbleText.text = "";
         BubbleImage.SetActive(false);
         ScrollObj.SetActive(false);
@@ -109,15 +114,15 @@ public class UIManager : Singleton<UIManager>
     //SCROLL
     public void OpenScroll()
     {
-        //SoundManager.Instance.PlaySfx(AudioClipName.Paper);
+        SoundManager.Instance.PlaySfx(AudioClipName.Scroll);
         ScrollScreen.SetActive(true);
         ScrollButtons.SetActive(true);
         ScrollContent.SetActive(true);
     }
     public void CloseScroll()
     {
-        //if(ScrollScreen.activeInHierarchy)
-        //    SoundManager.Instance.PlaySfx(AudioClipName.Paper);
+        if (ScrollScreen.activeInHierarchy)
+            SoundManager.Instance.PlaySfx(AudioClipName.Scroll);
 
         ScrollScreen.SetActive(false);
         ScrollButtons.SetActive(true);

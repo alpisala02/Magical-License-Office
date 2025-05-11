@@ -12,9 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: Devil
   m_EditorClassIdentifier: 
-  Name: "\u015Eeytan K\u0131z"
-  OpeningDialogue: Selaaam ;)
-  Consequence: 0
-  ConsequenceText: 
+  Name: Lilith
+  OpeningDialogue: "Merhaba Tatl\u0131m, i\u015Fler nas\u0131l?"
+  Consequence: 3
+  ConsequenceText: "Morvannia \xFClkesindeki k\xFC\xE7\xFCk bir k\xF6yde yay\u0131lan
+    haberlere g\xF6re,\nk\xF6ydeki gen\xE7lerin de\u011Ferli e\u015Fyalarla birlikte
+    ortadan kaybolduklar\u0131 ve boynuzlar\u0131 olan \xE7ekici bir kad\u0131n\u0131
+    takip ettikleri g\xF6r\xFClm\xFC\u015Ft\xFCr. K\xF6y halk\u0131 erkeklerinin
+    bir b\xFCy\xFC etkisi alt\u0131nda olduklar\u0131n\u0131 d\xFC\u015F\xFCn\xFCyorlar
+    ve kad\u0131n\u0131n k\u0131sa s\xFCrede bulunmas\u0131n\u0131\_umuyorlar."
   Sprite: {fileID: 21300000, guid: 207494bfa00f4ba41a6610610c37d9bd, type: 3}
-  PaperText: 
+  PaperText: "Sen de benim k\xF6y\xFCmdeki erkeklerin ne kadar bak\u0131ms\u0131z
+    \nolduklar\u0131n\u0131 biliyorsun, de\u011Fil mi?\nBak\u0131ml\u0131 olmalar\u0131n\u0131
+    s\xF6yledim ama beni dinlemiyorlar!\nHadi biraz bana onlar\u0131 kontrol etme
+    \u015Fans\u0131 ver, sadece biraz temizlik i\xE7in!"
+  RequestedSpellText: "Erkekleri kontrol\_etme\_b\xFCy\xFCs\xFC"

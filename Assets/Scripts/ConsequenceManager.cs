@@ -46,15 +46,16 @@ public class ConsequenceManager : Singleton<ConsequenceManager>
                         break;
             }
         }
+
     }
     public string GetConsequenceTexts()
     {
         string val = "";
         foreach (var item in ConsequenceTexts)
         {
-            val += item + "\n";
+            val += "* "+ item + "\n \n";
         }
-        Consequences.Clear();
+        ConsequenceTexts.Clear();
         return string.IsNullOrWhiteSpace(val) ? "Bugün tüm haberler güzel!" : val;
     }
 

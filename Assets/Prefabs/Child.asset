@@ -15,11 +15,17 @@ MonoBehaviour:
   Name: Amy
   OpeningDialogue: "Sonunda 10 ya\u015F\u0131ma bast\u0131m! \u0130lk b\xFCy\xFCm
     i\xE7in haz\u0131r\u0131m!"
-  Consequence: 2
-  ConsequenceText: 
+  Consequence: 5
+  ConsequenceText: "K\xD6PE\u011E\u0130N\u0130 SALDIRTTI!\nMorvannia'n\u0131n vatanda\u015Flar\u0131
+    g\xFCne korkun\xE7 bir olayla ba\u015Flad\u0131.\n10 ya\u015Flar\u0131ndaki kimli\u011Fi
+    belirsiz bir k\u0131z \xE7ocu\u011Fu kendi\nkurdu, y\xFCz\xFCndeki yara izi y\xFCz\xFCnden
+    onunla dalga ge\xE7en arkada\u015F\u0131na sald\u0131rtt\u0131!\nArkada\u015F\u0131
+    olay yerinde hayat\u0131n\u0131 kaybetti, k\xFC\xE7\xFCk k\u0131z hakk\u0131nda
+    arama emri \xE7\u0131kart\u0131ld\u0131. K\xFC\xE7\xFCk k\u0131z\u0131n kurdu
+    g\xF6z\_alt\u0131na\_al\u0131nd\u0131."
   Sprite: {fileID: 21300000, guid: a647dbdef423d7340be0d584d182ae5a, type: 3}
-  PaperText: "meyhaba, \nBug\xFCn 10 ya\u015F\u0131ma bast\u0131m. Annem ne kadar
+  PaperText: "Meyhaba, \nBug\xFCn 10 ya\u015F\u0131ma bast\u0131m. Annem ne kadar
     reddetse de art\u0131k sorumluluk alacak ya\u015Ftay\u0131m. Kendimi anlatacak
     olursam hayvanlar\u0131 \xE7ok severim. Sevmedi\u011Fim \u015Feyler ise y\xFCz\xFCmdeki
     yara izidir. Ke\u015Fke arkada\u015Flar\u0131m art\u0131k yara izimle dalga ge\xE7mese..."
-  RequestedSpellText: "K\xF6pe\u011Fim \xE7abi ile konu\u015Fabilmek.\n"
+  RequestedSpellText: "Kurdum Snow ile konu\u015Fabilmek.\n"

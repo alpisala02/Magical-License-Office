@@ -12,10 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: commoner
   m_EditorClassIdentifier: 
-  Name: 
-  OpeningDialogue: 
+  Name: Adam
+  OpeningDialogue: "Ke\xE7ileri ka\xE7\u0131rmak \xFCzereyim."
   Consequence: 0
-  ConsequenceText: 
-  Sprite: {fileID: 21300000, guid: 9357f274820d31a469611585ef67faef, type: 3}
-  PaperText: 
-  RequestedSpellText: 
+  ConsequenceText: "Morvannia'n\u0131n susuz kalan k\xF6y\xFC, hay\u0131r sever bir
+    b\xFCy\xFCc\xFCn\xFCn sayesinde art\u0131k suya kavu\u015Ftu! Halk minnettar. "
+  Sprite: {fileID: 21300000, guid: acf2ab43ed9be4c43bbd3fc77affba71, type: 3}
+  PaperText: "Bakan Han\u0131m, \xE7ok k\xF6t\xFC bir durumday\u0131m, i\u015Ften
+    kovuldum!\n\u0130\u015Fsiz ve \xE7ulsuz kald\u0131m! Suyum bile yok, inanabiliyor
+    musunuz!\nBana su b\xFCkme konusunda yard\u0131mc\u0131 olur musunuz ? Evime
+    su ta\u015F\u0131mal\u0131y\u0131m.\nSadece su, kan de\u011Fil. San\u0131r\u0131m
+    di\u011Fer \xFClkelerde su b\xFCy\xFCs\xFC\nile kan b\xFCken insanlar varm\u0131\u015F...\nNe
+    kadar da korkun\xE7!"
+  RequestedSpellText: "Su\_B\xFCkme\_B\xFCy\xFCs\xFC"

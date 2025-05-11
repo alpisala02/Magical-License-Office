@@ -13,8 +13,15 @@ MonoBehaviour:
   m_Name: Old
   m_EditorClassIdentifier: 
   Name: Tom
-  OpeningDialogue: "H\xFCrmetler k\u0131z\u0131m..."
+  OpeningDialogue: "Merhaba Han\u0131m k\u0131z\u0131m, senden bir ricam olacakt\u0131."
   Consequence: 1
-  ConsequenceText: 
+  ConsequenceText: "\xDCz\xFCc\xFC haber t\xFCm Morvannia'y\u0131 sard\u0131. Gece
+    saatlerinde ba\u015Flayan yang\u0131n sabaha kar\u015F\u0131 kontrol alt\u0131na
+    al\u0131nabildi. K\xF6y\xFCn sevilen ya\u015Fl\u0131s\u0131 Tom dedemiz k\xFCl
+    olan evinden \xE7\u0131kar\u0131lamad\u0131."
   Sprite: {fileID: 21300000, guid: 9357f274820d31a469611585ef67faef, type: 3}
-  PaperText: erereerererere
+  PaperText: "Ben tek ba\u015F\u0131na ya\u015Fayan ya\u015Fl\u0131 yoksul bir adam\u0131m.
+    \nArt\u0131k \u015F\xF6minemi yakmakta \xE7ok zorlan\u0131yorum, benim yakt\u0131\u011F\u0131m
+    ate\u015F \npek kuvvetli olmuyor.Daha kuvvetli bir ate\u015F yakmam i\xE7in bana\nverebilece\u011Fin
+    bir b\xFCy\xFC var m\u0131d\u0131r?"
+  RequestedSpellText: "Ate\u015F\_Yakma\_B\xFCy\xFCs\xFC"

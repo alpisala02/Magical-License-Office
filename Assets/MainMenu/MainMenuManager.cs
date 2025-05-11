@@ -9,13 +9,13 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
-        SoundManager.Instance.PlayMusic(AudioClipName.Shillings);
+        SoundManager.Instance.PlayMusic(AudioClipName.BgMusic);
         musicSlider.value = 0.2f;
         sfxSlider.value = 0.8f;
     }
     public void Play()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("IntroScene");
     }
     public void QuitGame()
     {

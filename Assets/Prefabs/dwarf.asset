@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: dwarf
   m_EditorClassIdentifier: 
-  Name: 
-  OpeningDialogue: 
+  Name: Kragger
+  OpeningDialogue: "Merhabalarr iyi kalpli b\xFCy\xFC bakan\u0131!\n"
   Consequence: 0
-  ConsequenceText: 
+  ConsequenceText: "EN MUTLU G\xDCN\xDCM\xDCZE DAVETL\u0130S\u0130N\u0130Z\nC\xFCce
+    Kragger\_ve\_Pamuk\_Prenses evleniyor!"
   Sprite: {fileID: 21300000, guid: 1fbb9d686bfdee246a4b95fd26264e59, type: 3}
-  PaperText: 
-  RequestedSpellText: 
+  PaperText: "Ormandaki uyuyan prensesi duymu\u015F muydunuz? Rivayete g\xF6re, kim
+    bu prensesi \xF6perse bu \nuykusundan uyand\u0131rabilecek ve onunla evlenebilecekmi\u015F.
+    Yani... Say\u0131n g\xFCzel b\xFCy\xFC bakan\u0131,\nsizden tek bir b\xFCy\xFCl\xFC
+    \xF6p\xFCc\xFCk isteyebilir miyim?\n"
+  RequestedSpellText: "Bir\_Sihirli\_\xD6p\xFCc\xFCk"

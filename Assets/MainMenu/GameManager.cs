@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameManager : Singleton<GameManager>
@@ -12,11 +12,19 @@ public class GameManager : Singleton<GameManager>
     [Header("Score")]
     public int RightDecisions;
 
+    InputAction RestartAction;
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
+        RestartAction = InputSystem.actions.FindAction("ResetGame");
     }
-
+    private void Update()
+    {
+        if (RestartAction.WasPressedThisFrame())
+        {
+            SceneManager.LoadScene("MainMenuScene");
+        }
+    }
     public List<Character> GetTodaysCharacters()
     {
         if (!CharacterList.Any())

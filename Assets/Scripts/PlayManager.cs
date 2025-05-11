@@ -30,21 +30,21 @@ public class PlayManager : Singleton<PlayManager>
     {
         StartCoroutine(GoToNextGameStateRoutine());
     }
+    bool isMakingDecision = false;
     public void DecisionMade(bool decision)
     {
+        if (isMakingDecision) return;
+        isMakingDecision = true;
+
         if ((decision && CurrentCharacter.Data.Consequence == ConsequenceType.GOOD) ||
             (!decision && CurrentCharacter.Data.Consequence != ConsequenceType.GOOD))
             GameManager.Instance.RightDecisions++;
 
-        if (decision && CurrentCharacter.Data.Consequence != ConsequenceType.GOOD)
-        {
-            ConsequenceManager.Instance.AddConsequence(CurrentCharacter.Data.Consequence, CurrentCharacter.Data.ConsequenceText);
-        }
-
-        UIManager.Instance.SetScrollButtons(false);
+        UIManager.Instance.SetScrollButtons(false); 
         UIManager.Instance.SetScrollObj(false);
         if (decision)
         {
+            ConsequenceManager.Instance.AddConsequence(CurrentCharacter.Data.Consequence, CurrentCharacter.Data.ConsequenceText);
             ApproveAnimator.TriggerAnimator();
         }
         else
@@ -52,6 +52,7 @@ public class PlayManager : Singleton<PlayManager>
             UIManager.Instance.SetScrollContent(false);
             CancelAnimator.TriggerAnimator();
         }
+        isMakingDecision = false;
     }
     private void GetNextCharacter()
     {
@@ -90,7 +91,7 @@ public class PlayManager : Singleton<PlayManager>
             ConsequenceManager.Instance.GetConsequenceVisuals();
             UIManager.Instance.SetNewsScreen(true, DayCount, ConsequenceManager.Instance.GetConsequenceTexts());
             CurrentPlayState = PlayState.News;
-
+            SoundManager.Instance.PlaySfx(AudioClipName.Morning);
             _time = 0;
             while (_time <= _duration)
             {

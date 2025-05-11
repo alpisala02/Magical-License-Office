@@ -12,10 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: orc
   m_EditorClassIdentifier: 
-  Name: 
-  OpeningDialogue: 
+  Name: Ulrich
+  OpeningDialogue: "Merhabalaar de\u011Ferli b\xFCy\xFC bakan\u0131, bug\xFCn nas\u0131ls\u0131n\u0131z?"
   Consequence: 0
-  ConsequenceText: 
+  ConsequenceText: "Bu y\u0131lki en g\xFCzel bah\xE7e yar\u0131\u015Fmas\u0131n\u0131
+    ilk defa bir orc kazand\u0131."
   Sprite: {fileID: 21300000, guid: f6ab1f54f9e8dbc48812756439cae47c, type: 3}
-  PaperText: 
-  RequestedSpellText: 
+  PaperText: "Ben maalesef biraz \xFCzg\xFCn\xFCm, bah\xE7emdeki \n\xE7ok de\u011Ferli
+    \xE7i\xE7eklerim maalesef soldular. \nOnlar benim her \u015Feyimdi...\nOnlara
+    \xE7ok de\u011Fer veriyordum ama beni yar\u0131 yolda b\u0131rakt\u0131lar, ayn\u0131
+    e\u015Fim gibi.\nSiz bana yard\u0131mc\u0131 olabilir misiniz, onlar\u0131 tekrardan
+    hayata d\xF6nd\xFCrmek istiyorum."
+  RequestedSpellText: "Hayata\_D\xF6nd\xFCrme\_B\xFCy\xFCs\xFC"
