@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
-  m_Name: Deneme
+  m_Name: orc
   m_EditorClassIdentifier: 
-  Name: deneme
-  OpeningDialogue: deneme.
+  Name: 
+  OpeningDialogue: 
   Consequence: 0
   ConsequenceText: 
-  Sprite: {fileID: 21300000, guid: 8cdf3fdd54d7eb449a79dbe990bfa22e, type: 3}
-  PaperText: asdasdasdasd
+  Sprite: {fileID: 21300000, guid: f6ab1f54f9e8dbc48812756439cae47c, type: 3}
+  PaperText: 
+  RequestedSpellText: 

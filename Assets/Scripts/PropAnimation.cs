@@ -20,6 +20,8 @@ public class PropAnimation : MonoBehaviour
     private float intervalRate;
 
     [NonSerialized] public UnityEvent OnAnimationIsOver = new();
+
+    [SerializeField] private AudioClipName activateClipName;
     void Start()
     {
         img = GetComponent<Image>();
@@ -27,6 +29,7 @@ public class PropAnimation : MonoBehaviour
     }
     public void TriggerAnimator()
     {
+        SoundManager.Instance.PlaySfx(activateClipName);
         IsManualActive = true;
         intervalRate = 0;
         spriteIndex = 0;

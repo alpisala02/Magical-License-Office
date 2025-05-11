@@ -8,11 +8,8 @@ public class SoundManager : Singleton<SoundManager>
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
-    }
-    private void Start()
-    {
-        MusicSource.volume = 0.5f;
-        SfxSource.volume = 0.4f;
+        MusicSource.volume = 0.1f;
+        SfxSource.volume = 0.9f;
     }
     public void PlayMusic(AudioClipName clip)
     {
@@ -28,7 +25,11 @@ public class SoundManager : Singleton<SoundManager>
 }
 public enum AudioClipName
 {
-    Nothing=99,
     Footsteps=0,
-    Paper
+    Paper,
+    Fire_In,
+    Fire_Out,
+    Shillings,
+    Cat,
+    Nothing = 99,
 }

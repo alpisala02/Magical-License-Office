@@ -41,18 +41,21 @@ public class PlayManager : Singleton<PlayManager>
             ConsequenceManager.Instance.AddConsequence(CurrentCharacter.Data.Consequence, CurrentCharacter.Data.ConsequenceText);
         }
 
-        if(decision)
+        UIManager.Instance.SetScrollButtons(false);
+        UIManager.Instance.SetScrollObj(false);
+        if (decision)
+        {
             ApproveAnimator.TriggerAnimator();
+        }
         else
+        {
+            UIManager.Instance.SetScrollContent(false);
             CancelAnimator.TriggerAnimator();
+        }
     }
     private void GetNextCharacter()
     {
         UIManager.Instance.CloseScroll();
-        foreach (var item in CharacterList)
-        {
-            Debug.Log(item.Data.Name);
-        }
         if (CharacterList.Any())
         {
             CurrentCharacter = CharacterList.First();

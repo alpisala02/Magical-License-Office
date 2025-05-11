@@ -9,12 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: f3a3ddd4807bacc418fe53938254fb00, type: 3}
   m_Name: Warrior
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  Name: Clint
-  OpeningDialogue: "Merhabalar ba\u015Fkan\u0131m..."
+  Name: 
+  OpeningDialogue: 
   Consequence: 0
   ConsequenceText: 
   Sprite: {fileID: 21300000, guid: ac3ee48fc92f7c04795bc5c1f2a36029, type: 3}
-  PaperText: ytytytytytyt
+  PaperText: 
+  RequestedSpellText: 

@@ -9,8 +9,9 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
-        musicSlider.value = SoundManager.Instance.MusicSource.volume;
-        sfxSlider.value = SoundManager.Instance.SfxSource.volume;
+        SoundManager.Instance.PlayMusic(AudioClipName.Shillings);
+        musicSlider.value = 0.2f;
+        sfxSlider.value = 0.8f;
     }
     public void Play()
     {
@@ -20,8 +21,6 @@ public class MainMenuManager : MonoBehaviour
     {
         Application.Quit();
     }
-
-
     public void SetAudioVolumes()
     {
         SoundManager.Instance.MusicSource.volume = musicSlider.value;

@@ -9,6 +9,7 @@ public class ConsequenceManager : Singleton<ConsequenceManager>
 {
     public List<ConsequenceType> Consequences = new List<ConsequenceType>();
     public List<string> ConsequenceTexts = new List<string>();
+    public List<GameObject> WantedPosters = new List<GameObject>();
 
     public void AddConsequence(ConsequenceType consequence,string consequenceText)
     {
@@ -26,15 +27,21 @@ public class ConsequenceManager : Singleton<ConsequenceManager>
                     case ConsequenceType.NOTHING:
                         break;
                     case ConsequenceType.WANTER_POSTER_1:
+                        WantedPosters[0].SetActive(true);
                         break;
                     case ConsequenceType.WANTER_POSTER_2:
-                        break;
+                        WantedPosters[1].SetActive(true);
+                    break;
                     case ConsequenceType.WANTER_POSTER_3:
-                        break;
+                        WantedPosters[2].SetActive(true);
+                    break;
                     case ConsequenceType.WANTER_POSTER_4:
-                        break;
+                        WantedPosters[3].SetActive(true);
+                    break;
                     case ConsequenceType.WANTER_POSTER_5:
-                        break;
+                        WantedPosters[4].SetActive(true);
+                    break;
+
                     default:
                         break;
             }
@@ -43,12 +50,12 @@ public class ConsequenceManager : Singleton<ConsequenceManager>
     public string GetConsequenceTexts()
     {
         string val = "";
-        foreach (var item in Consequences)
+        foreach (var item in ConsequenceTexts)
         {
             val += item + "\n";
         }
         Consequences.Clear();
-        return string.IsNullOrWhiteSpace(val) ? "No news today!" : val;
+        return string.IsNullOrWhiteSpace(val) ? "Bugün tüm haberler güzel!" : val;
     }
 
 }

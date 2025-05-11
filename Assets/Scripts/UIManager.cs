@@ -10,9 +10,20 @@ public class UIManager : Singleton<UIManager>
 {
     [Header("Scroll")]
     public GameObject ScrollScreen;
+    public GameObject ScrollButtons;
     public GameObject ScrollObj;
+    public GameObject ScrollContent;
     public TextMeshProUGUI ScrollText;
+    public TextMeshProUGUI RequestedSpellText;
+    public TextMeshProUGUI CharacterNameText;
+    public Image ConfirmHandImage;
+    public Sprite ConfirmHandInitialSprite;
+    public Image CancelHandImage;
+    public Sprite CancelHandInitialSprite;
+
+    [Header("Characters")]
     public Image CharacterImage;
+    public float CharacterDuration;
 
     [Header("News")]
     public GameObject NewsScreen;
@@ -23,8 +34,6 @@ public class UIManager : Singleton<UIManager>
     public GameObject BubbleImage;
     public TextMeshProUGUI BubbleText;
     public float TextSpeed;
-
-    public float CharacterDuration;
 
 
     public Image BlackScreenImage;
@@ -48,10 +57,12 @@ public class UIManager : Singleton<UIManager>
                 CharacterImage.color = new Color(255, 255, 255, Mathf.Lerp(1, 0, _time / CharacterDuration));
                 yield return null;
             }
-            CharacterImage.sprite = data.Sprite;
-            ScrollText.text = data.PaperText;
             _time = 0;
         }
+        CharacterImage.sprite = data.Sprite;
+        ScrollText.text = data.PaperText;
+        RequestedSpellText.text = data.RequestedSpellText;
+        CharacterNameText.text = data.Name;
         SoundManager.Instance.PlaySfx(AudioClipName.Footsteps);
         while (_time <= CharacterDuration)
         {
@@ -63,7 +74,6 @@ public class UIManager : Singleton<UIManager>
         ScrollObj.SetActive(true);
         SetSpeechBubble(data.OpeningDialogue);
     }
-
     public void SetNewsScreen(bool on, int day = 0, string consequences = "")
     {
         if (on)
@@ -96,12 +106,13 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-
     //SCROLL
     public void OpenScroll()
     {
         //SoundManager.Instance.PlaySfx(AudioClipName.Paper);
         ScrollScreen.SetActive(true);
+        ScrollButtons.SetActive(true);
+        ScrollContent.SetActive(true);
     }
     public void CloseScroll()
     {
@@ -109,5 +120,22 @@ public class UIManager : Singleton<UIManager>
         //    SoundManager.Instance.PlaySfx(AudioClipName.Paper);
 
         ScrollScreen.SetActive(false);
+        ScrollButtons.SetActive(true);
+        ScrollContent.SetActive(true);
+        ConfirmHandImage.sprite = ConfirmHandInitialSprite;
+        CancelHandImage.sprite = CancelHandInitialSprite;
+    }
+
+    public void SetScrollObj(bool on)
+    {
+        ScrollObj.SetActive(on);
+    }
+    public void SetScrollButtons(bool on)
+    {
+        ScrollButtons.SetActive(on);
+    }
+    public void SetScrollContent(bool on)
+    {
+        ScrollContent.SetActive(on);
     }
 }
