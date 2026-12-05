@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -37,8 +35,14 @@ public class UIManager : Singleton<UIManager>
 
 
     public Image BlackScreenImage;
+    private Coroutine speechCoroutine;
     public void SetGameScreen(CharacterData data)
     {
+        if (speechCoroutine != null)
+        {
+            StopCoroutine(speechCoroutine);
+            speechCoroutine = null;
+        }
         if (data.Name == "Judas") 
             KingdomLogo.SetActive(true);
         else
@@ -59,7 +63,7 @@ public class UIManager : Singleton<UIManager>
             while (_time <= CharacterDuration)
             {
                 _time = _time + Time.deltaTime;
-                CharacterImage.color = new Color(255, 255, 255, Mathf.Lerp(1, 0, _time / CharacterDuration));
+                CharacterImage.color = new Color(1, 1, 1, Mathf.Lerp(1, 0, _time / CharacterDuration));
                 yield return null;
             }
             _time = 0;
@@ -72,7 +76,7 @@ public class UIManager : Singleton<UIManager>
         while (_time <= CharacterDuration)
         {
             _time = _time + Time.deltaTime;
-            CharacterImage.color = new Color(255, 255, 255, Mathf.Lerp(0, 1, _time / CharacterDuration));
+            CharacterImage.color = new Color(1, 1, 1, Mathf.Lerp(0, 1, _time / CharacterDuration));
             yield return null;
         }
         BubbleImage.SetActive(true);
@@ -98,17 +102,19 @@ public class UIManager : Singleton<UIManager>
     }
     public void SetSpeechBubble(string sentence)
     {
-        StopCoroutine(nameof(TypeSpeech));
-        StartCoroutine(TypeSpeech(sentence));
+        if (speechCoroutine != null)
+            StopCoroutine(speechCoroutine);
+        speechCoroutine = StartCoroutine(TypeSpeech(sentence));
     }
     IEnumerator TypeSpeech(string sentence)
     {
         yield return new WaitForSeconds(0.5f);
-        foreach (var c in sentence.ToCharArray())
+        foreach (var c in sentence)
         {
             BubbleText.text += c;
             yield return new WaitForSeconds(TextSpeed);
         }
+        speechCoroutine = null;
     }
 
     //SCROLL
