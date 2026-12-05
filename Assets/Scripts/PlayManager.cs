@@ -1,11 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.TextCore.Text;
-using static UnityEngine.Rendering.DebugUI;
 
 public class PlayManager : Singleton<PlayManager>
 {
@@ -17,10 +13,11 @@ public class PlayManager : Singleton<PlayManager>
 
     public PropAnimation ApproveAnimator;
     public PropAnimation CancelAnimator;
+    private bool isTransitioning;
     void Awake()
     {
-        ApproveAnimator.OnAnimationIsOver.AddListener(() => GetNextCharacter());
-        CancelAnimator.OnAnimationIsOver.AddListener(() => GetNextCharacter());
+        ApproveAnimator.OnAnimationIsOver.AddListener(GetNextCharacter);
+        CancelAnimator.OnAnimationIsOver.AddListener(GetNextCharacter);
     }
     private void Start()
     {
@@ -28,12 +25,13 @@ public class PlayManager : Singleton<PlayManager>
     }
     public void GoToNextState()
     {
-        StartCoroutine(GoToNextGameStateRoutine());
+        if (!isTransitioning)
+            StartCoroutine(GoToNextGameStateRoutine());
     }
     bool isMakingDecision = false;
     public void DecisionMade(bool decision)
     {
-        if (isMakingDecision) return;
+        if (isMakingDecision || isTransitioning || CurrentPlayState != PlayState.Game || CurrentCharacter?.Data == null) return;
         isMakingDecision = true;
 
         if ((decision && CurrentCharacter.Data.Consequence == ConsequenceType.GOOD) ||
@@ -52,10 +50,10 @@ public class PlayManager : Singleton<PlayManager>
             UIManager.Instance.SetScrollContent(false);
             CancelAnimator.TriggerAnimator();
         }
-        isMakingDecision = false;
     }
     private void GetNextCharacter()
     {
+        isMakingDecision = false;
         UIManager.Instance.CloseScroll();
         if (CharacterList.Any())
         {
@@ -70,11 +68,16 @@ public class PlayManager : Singleton<PlayManager>
     private float _duration = 0.8f;
     public IEnumerator GoToNextGameStateRoutine()
     {
+        isTransitioning = true;
         if (CurrentPlayState == PlayState.News)
         {
             UIManager.Instance.SetNewsScreen(false);
             CharacterList = GameManager.Instance.GetTodaysCharacters();
-            if (!CharacterList.Any()) yield return null;
+            if (!CharacterList.Any())
+            {
+                isTransitioning = false;
+                yield break;
+            }
             GetNextCharacter();
             CurrentPlayState = PlayState.Game;
         }
@@ -100,7 +103,7 @@ public class PlayManager : Singleton<PlayManager>
                 yield return null;
             }
         }
-        
+        isTransitioning = false;
     }
 }
 public enum PlayState

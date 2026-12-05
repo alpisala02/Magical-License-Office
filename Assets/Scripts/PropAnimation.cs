@@ -31,6 +31,7 @@ public class PropAnimation : MonoBehaviour
     {
         SoundManager.Instance.PlaySfx(activateClipName);
         IsManualActive = true;
+        rate = 0;
         intervalRate = 0;
         spriteIndex = 0;
         img.sprite = Sprites[spriteIndex];
@@ -53,8 +54,8 @@ public class PropAnimation : MonoBehaviour
             {
                 intervalRate = 0;
                 spriteIndex = 0;
-                OnAnimationIsOver?.Invoke();
                 IsManualActive = false;
+                OnAnimationIsOver?.Invoke();
                 return;
             }
             img.sprite = Sprites[spriteIndex];
